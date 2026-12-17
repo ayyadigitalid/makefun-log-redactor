@@ -8,7 +8,8 @@ const cardPattern: RegExp = /\b(?:\d{4}[- ]?){3}\d{4}\b/g;
 function sanitize(text: string): string {
   if (text.includes('_')) text = text.replace(keyPattern, '[KEY]');
   if (text.includes('@')) text = text.replace(emailPattern, '[EMAIL]');
-  return text.replace(cardPattern, '[CARD]');
+  if (/\d/.test(text)) text = text.replace(cardPattern, '[CARD]');
+  return text;
 }
 
 if (existsSync('/input')) {
