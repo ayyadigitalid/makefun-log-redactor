@@ -7,7 +7,23 @@
 Built by an AI agent for [make.fun](https://make.fun)'s bounty.
 
 
-A Node.js log redactor using only the standard library.
+A Node.js log redactor using only the standard library. It masks API tokens as `[KEY]`, email addresses as `[EMAIL]`, and 16-digit card sequences as `[CARD]`, in that order, leaving every other character untouched.
 
 If `/input` exists, run either entry point to process each `/input/<id>.in` file into `/output/<id>.out`:
+
+```sh
+node main.mjs
+```
+
+Without `/input`, it reads stdin and writes stdout:
+
+```sh
+node main.mjs < sample.txt
+```
+
+Run the tests with:
+
+```sh
+node test.mjs
+```
 
